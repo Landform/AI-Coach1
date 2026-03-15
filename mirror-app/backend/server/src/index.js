@@ -8,12 +8,16 @@ import authRoutes from './routes/auth.js';
 import userRoutes from './routes/user.js';
 import chatRoutes from './routes/chat.js';
 import journalRoutes from './routes/journal.js';
+import llmRoutes from './routes/llm.js';
 import { authenticateToken } from './middleware/auth.js';
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3001;
+
+// Trust proxy (required for Fly.io reverse proxy)
+app.set('trust proxy', 1);
 
 // Security middleware
 app.use(helmet());
@@ -41,6 +45,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/user', authenticateToken, userRoutes);
 app.use('/api/chat', authenticateToken, chatRoutes);
 app.use('/api/journal', authenticateToken, journalRoutes);
+app.use('/api/llm', authenticateToken, llmRoutes);
 
 // Error handler
 app.use((err, req, res, next) => {
